@@ -1,2 +1,0 @@
-# chudbox.us
-chudbox
