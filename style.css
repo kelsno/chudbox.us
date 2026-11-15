@@ -317,3 +317,295 @@ ul {
 .src li:last-child a {
     font-weight: 700;
 }
+
+/* logs */
+.logs p {
+    margin-bottom: .6cqw;
+}
+
+.logs time {
+    font-weight: 700;
+}
+
+/* empty pages */
+.empty {
+    position: absolute;
+    left: 2.32cqw;
+    top: 13.23cqw;
+    font-size: 2.96cqw;
+    line-height: 1;
+}
+
+/* tv guide: form */
+a:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible {
+    outline: .2cqw solid #000;
+    outline-offset: .2cqw;
+}
+
+.f { width: 32cqw; }
+.r { left: 37.05cqw; top: 13.23cqw; }
+
+label {
+    display: grid;
+    gap: .3cqw;
+    margin-bottom: 1.2cqw;
+    font-size: 1.7cqw;
+    line-height: 1.2;
+}
+
+input, select {
+    font: inherit;
+    font-size: 2cqw;
+    width: 100%;
+    height: 3.2cqw;
+    padding: 0 .8cqw;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+}
+
+.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2cqw;
+}
+
+.btn {
+    font-family: chud, helvetica, arial, sans-serif;
+    font-weight: 400;
+    font-size: 1.9cqw;
+    line-height: 1;
+    padding: .9cqw 1.8cqw;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: var(--o);
+    color: #000;
+    cursor: pointer;
+}
+
+.btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+#msg {
+    min-height: 3.6cqw;
+    margin-top: 1cqw;
+    font-size: 1.6cqw;
+    line-height: 1.3;
+}
+
+.acts {
+    display: flex;
+    gap: 1.2cqw;
+    margin-top: 1cqw;
+}
+
+/* tv guide: list of shows */
+.ents {
+    width: 56cqw;
+    height: 40cqw;
+    padding: .87cqw;
+    border: 1px solid #000;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: .8cqw;
+}
+
+.ent {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 1.2cqw;
+    padding: .5cqw .87cqw;
+    border: 1px solid #000;
+    font-size: 1.7cqw;
+    line-height: 1.2;
+}
+
+.chn { flex: none; min-width: 4.4cqw; font-weight: 700; }
+.sh { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.when { flex: none; }
+
+.x {
+    flex: none;
+    width: 2cqw;
+    height: 2cqw;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: var(--o);
+    color: #000;
+    font-family: chud, helvetica, arial, sans-serif;
+    font-size: 1.2cqw;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.none {
+    font-size: 1.7cqw;
+    line-height: 1.3;
+}
+
+/* tv guide: printable pages in the style of an old printed tv guide (letter, portrait). hidden on screen. */
+@page {
+    size: letter portrait;
+    margin: 0;
+}
+
+#print { display: none; }
+
+@media print {
+    html, body { height: auto; overflow: visible; background: #fff; }
+    body { display: block; }
+    .guide .screen { display: none; }
+    .guide #print { display: block; }
+    .pg, .pg * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+.pg {
+    position: relative;
+    width: 215.9mm;
+    height: 279mm;
+    overflow: hidden;
+    background: #fff;
+    color: #000;
+    font-family: "helvetica neue", helvetica, arial, sans-serif;
+    font-weight: 400;
+    break-after: page;
+}
+
+.pg:last-child { break-after: auto; }
+
+/* left-hand (even) pages keep the black stripe on the left edge, right-hand (odd) pages on the right */
+.tvc, .tfoot { position: absolute; }
+.even .tvc, .even .tfoot { left: 12mm; right: 8mm; }
+.odd .tvc, .odd .tfoot { left: 8mm; right: 12mm; }
+.tvc { top: 11mm; }
+
+.thead {
+    position: relative;
+    height: 20mm;
+}
+
+.ttitle {
+    position: absolute;
+    left: 0;
+    bottom: .5mm;
+    font-size: 13.5mm;
+    font-weight: 800;
+    letter-spacing: -.045em;
+    line-height: 1;
+}
+
+.tdate {
+    position: absolute;
+    right: 0;
+    bottom: 1.2mm;
+    font-size: 4.6mm;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.tprime {
+    display: grid;
+    grid-template-columns: 11mm repeat(6, 1fr);
+    height: 6mm;
+    padding: 0 .6mm;
+}
+
+.tpl {
+    border: .5mm solid #000;
+    border-bottom: 0;
+    padding: .6mm 1.5mm;
+    font-size: 4mm;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.tg {
+    display: grid;
+    grid-template-columns: 11mm repeat(6, 1fr);
+    align-content: start;
+    border: .6mm solid #000;
+}
+
+.gh0, .gh {
+    grid-row: 1;
+    border-bottom: .5mm solid #000;
+}
+
+.gh0 { grid-column: 1; }
+
+.gh {
+    border-left: .25mm solid #000;
+    padding: 1mm 0 0 1mm;
+    font-size: 4.2mm;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.gc {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: .25mm solid #000;
+}
+
+.gb {
+    display: block;
+    min-width: 8.4mm;
+    padding: .6mm 0;
+    border: .5mm solid #000;
+    border-radius: 1.6mm;
+    text-align: center;
+    font-size: 4mm;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.gr {
+    grid-column: 2 / -1;
+    border-bottom: .25mm solid #000;
+}
+
+.gs {
+    min-width: 0;
+    padding: .9mm 1.2mm;
+    border-left: .25mm solid #000;
+    overflow: hidden;
+}
+
+.gs.ge { border-right: .25mm solid #000; }
+
+.gn {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    font-size: 3.7mm;
+    line-height: 1.12;
+}
+
+.tstripe {
+    position: absolute;
+    top: 33.6mm; /* header 20 + prime strip 6 + table border .6 + time row 7 */
+    width: 7mm;
+    background: repeating-linear-gradient(#000 0 14.2mm, transparent 14.2mm 15mm);
+}
+
+.even .tstripe { left: -10mm; }
+.odd .tstripe { right: -10mm; }
+
+.tfoot {
+    bottom: 9mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 3.6mm;
+}
+
+.tfoot b { font-size: 5mm; }
