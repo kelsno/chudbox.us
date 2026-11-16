@@ -160,14 +160,14 @@
             var rt = el("span");
             rt.appendChild(document.createTextNode("TV GUIDE "));
             rt.appendChild(el("b", null, String(n)));
-            foot.appendChild(el("span", null, "Project CHUD Edition"));
+            foot.appendChild(el("span", null, "CHUDBOX.US"));
             foot.appendChild(rt);
         } else {
             var lt = el("span");
             lt.appendChild(el("b", null, String(n)));
             lt.appendChild(document.createTextNode("/TV GUIDE"));
             foot.appendChild(lt);
-            foot.appendChild(el("span", null, "Project CHUD Edition"));
+            foot.appendChild(el("span", null, "CHUDBOX.US"));
         }
         pg.appendChild(foot);
         return pg;
@@ -191,7 +191,7 @@
         if (!a.length) return;
         days = build(a);
         log("made tv guide pdf: " + a.length + " show" + (a.length > 1 ? "s" : "") + " across " + days + " day" + (days > 1 ? "s" : ""));
-        document.title = "project chud tv guide"; // becomes the suggested pdf file name
+        document.title = "TV GUIDE"; // becomes the suggested pdf file name
         window.addEventListener("afterprint", function r() {
             document.title = title;
             window.removeEventListener("afterprint", r);
