@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>chudbox - sources</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sources.css">
 </head>
 <body>
 
@@ -16,18 +17,40 @@
         <h1 class="pt d">sources</h1>
         <div class="blk m">
             <h2 class="d">sources</h2>
-            <ul class="src">
-                <li><a href="#">/home/</a></li>
-                <li><a href="#">/home/user/videos</a></li>
-                <li><a href="#">/etc/extra</a></li>
-                <li><a href="#">select a new source</a></li>
-            </ul>
+            <ul class="src" id="list"></ul>
+            <p class="hint" id="hint"></p>
+
+            <form id="add" class="sform" hidden>
+                <div class="sfields">
+                    <label>
+                        folder path
+                        <input type="text" id="path" placeholder="/home/user/videos" required>
+                    </label>
+                    <label>
+                        type
+                        <select id="kind">
+                            <option value="media">shows &amp; movies</option>
+                            <option value="ads">ads</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="sacts">
+                    <button class="btn" type="submit">add</button>
+                    <button class="btn" id="acancel" type="button">cancel</button>
+                    <p id="amsg" role="status"></p>
+                </div>
+            </form>
         </div>
+
+        <noscript><p class="empty">sources need javascript turned on.</p></noscript>
         <a class="back d" href="index.html">back</a>
     </section>
 
     <a class="brand d" href="index.html">chudbox</a>
 </div>
 
+<script src="log.js" defer></script>
+<script src="store.js" defer></script>
+<script src="sources.js" defer></script>
 </body>
 </html>

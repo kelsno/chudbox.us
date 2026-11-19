@@ -24,6 +24,37 @@
         catch (e) { say("could not save. this browser is blocking storage."); }
     }
 
+    /* ---- populate channel dropdown from chud.channels ---- */
+    function populateChannels() {
+        var select = f.querySelector('select[name="ch"]') || f.querySelector('select');
+        if (!select) return;
+        select.textContent = "";
+
+        try {
+            var raw = localStorage.getItem("chud.channels");
+            var data = raw ? JSON.parse(raw) : null;
+            var channels = data && Array.isArray(data.channels) ? data.channels : [];
+
+            if (channels.length > 0) {
+                channels.sort(function (a, b) { return (+a.ch || 0) - (+b.ch || 0); }).forEach(function (c) {
+                    var opt = document.createElement("option");
+                    opt.value = c.ch;
+                    opt.textContent = "channel " + c.ch + (c.name ? " \u2013 " + c.name : "");
+                    select.appendChild(opt);
+                });
+                return;
+            }
+        } catch (e) {}
+
+        /* fallback if no channels are set up yet */
+        for (var i = 1; i <= 11; i++) {
+            var opt = document.createElement("option");
+            opt.value = i;
+            opt.textContent = "channel " + i;
+            select.appendChild(opt);
+        }
+    }
+
     function mins(v) { var p = v.split(":"); return +p[0] * 60 + +p[1]; }
     function fmt(m) {
         var h = Math.floor(m / 60), n = m % 60;
@@ -201,5 +232,6 @@
 
     var t = new Date();
     f.elements["date"].value = t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2);
+    populateChannels();
     render();
 })();

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>chudbox - times</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="times.css">
 </head>
 <body>
 
@@ -14,13 +15,38 @@
 
     <section>
         <h1 class="pt d">times</h1>
-        <p class="empty">nothing here yet.</p>
-        <a class="back d" href="index.html">back</a>
+
+        <!-- step 1: channel cards -->
+        <div class="scroll" id="pick" tabindex="0" aria-label="choose a channel" hidden>
+            <div class="grid" id="cards"></div>
+        </div>
+
+        <!-- shown if no channels exist yet -->
+        <p class="empty" id="nochan" hidden>no channels set up yet. go to <a href="channels.html">channels</a> first.</p>
+
+        <!-- step 2: daily timetable + side editor -->
+        <div id="day" hidden>
+            <div class="blk m dayhead">
+                <h2 class="d" id="dh"></h2>
+                <span class="dtag" id="dtag"></span>
+            </div>
+
+            <div class="tt" id="tt" tabindex="0" aria-label="daily timetable">
+                <div class="ttg" id="ttg"></div>
+            </div>
+
+            <aside class="side" id="side" aria-label="schedule details"></aside>
+        </div>
+
+        <noscript><p class="empty">times need javascript turned on.</p></noscript>
+        <a class="back d" id="back" href="index.html">back</a>
     </section>
 
     <a class="brand d" href="index.html">chudbox</a>
 </div>
 
 <script src="log.js" defer></script>
+<script src="store.js" defer></script>
+<script src="times.js" defer></script>
 </body>
 </html>

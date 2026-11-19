@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>chudbox - channels</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="channels.css">
 </head>
 <body>
 
@@ -14,27 +15,43 @@
 
   <section>
     <h1 class="pt d">channels</h1>
-    <div class="scroll" tabindex="0" aria-label="channels">
-      <div class="grid">
-        <article class="ch"><h2 class="d">channel 1</h2><div class="card"><p class="nm"><span>[name]</span></p><p class="ty">[type]</p><div class="ic">icon<br>here</div><p class="st on">on</p></div></article>
-        <article class="ch"><h2 class="d">channel 2</h2><div class="card"><p class="nm"><span>[name]</span></p><p class="ty">[type]</p><div class="ic">icon<br>here</div><p class="st on">on</p></div></article>
-        <article class="ch"><h2 class="d">channel 3</h2><div class="card"><p class="nm"><span>[name]</span></p><p class="ty">[type]</p><div class="ic">icon<br>here</div><p class="st on">on</p></div></article>
-        <article class="ch"><h2 class="d">channel 4</h2><div class="card"><p class="nm"><span>[name]</span></p><p class="ty">[type]</p><div class="ic">icon<br>here</div><p class="st on">on</p></div></article>
-        <article class="ch"><h2 class="d">channel 5</h2><div class="card"><p class="nm"><span>[name]</span></p><p class="ty">[type]</p><div class="ic">icon<br>here</div><p class="st on">on</p></div></article>
-        <article class="ch"><h2 class="d">channel 6</h2><div class="card"><p class="nm"><span>[name]</span></p><p class="ty">[type]</p><div class="ic">icon<br>here</div><p class="st on">on</p></div></article>
-        <article class="ch"><h2 class="d">channel 7</h2><div class="card"><p class="nm"><span>[name]</span></p><p class="ty">[type]</p><div class="ic">icon<br>here</div><p class="st off">off</p></div></article>
-        <article class="ch"><h2 class="d">channel 8</h2><div class="card"><p class="nm"><span>[name]</span></p><p class="ty">[type]</p><div class="ic">icon<br>here</div><p class="st off">off</p></div></article>
-        <article class="ch"><h2 class="d">channel 9</h2><div class="card"><p class="nm"><span>[name]</span></p><p class="ty">[type]</p><div class="ic">icon<br>here</div><p class="st on">on</p></div></article>
-        <article class="ch"><h2 class="d">channel 10</h2><div class="card"><p class="nm"><span>[name]</span></p><p class="ty">[type]</p><div class="ic">icon<br>here</div><p class="st on">on</p></div></article>
-        <article class="ch"><h2 class="d">channel 11</h2><div class="card"><p class="nm"><span>[name]</span></p><p class="ty">[type]</p><div class="ic">icon<br>here</div><p class="st on">on</p></div></article>
-        <article class="ch"><h2 class="d">channel 12</h2><div class="card"><p class="nm"><span>[name]</span></p><p class="ty">[type]</p><div class="ic">icon<br>here</div><p class="st on">on</p></div></article>
-      </div>
+
+    <!-- channel cards: built by channels.js from the saved setup -->
+    <div class="scroll" id="view" tabindex="0" aria-label="channels" hidden>
+      <div class="grid" id="grid"></div>
     </div>
+
+    <!-- the folder tab on the side: the only way back into the setup -->
+    <button class="tab" id="tab" type="button" aria-label="change the channel setup" hidden>setup</button>
+
+    <!-- first-run setup (also opened by the tab) -->
+    <form id="setup" class="blk m setup" hidden>
+      <h2 class="d">set up channels</h2>
+      <fieldset>
+        <legend>how many channels?</legend>
+        <div class="nums" id="nums"></div>
+      </fieldset>
+      <fieldset>
+        <legend id="pickl">which channels?</legend>
+        <div class="nums" id="picks"></div>
+      </fieldset>
+      <div class="rowh"><span>channel</span><span>name</span><span>genre</span><span>icon</span></div>
+      <div class="rows" id="rows"></div>
+      <div class="sacts">
+        <button class="btn" type="submit">save</button>
+        <button class="btn" id="cancel" type="button" hidden>cancel</button>
+        <p id="smsg" role="status"></p>
+      </div>
+    </form>
+
+    <noscript><p class="empty">channels need javascript turned on.</p></noscript>
     <a class="back d" href="index.html">back</a>
   </section>
 
   <a class="brand d" href="index.html">chudbox</a>
 </div>
 
+<script src="log.js" defer></script>
+<script src="channels.js" defer></script>
 </body>
 </html>

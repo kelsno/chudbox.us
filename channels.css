@@ -1,0 +1,277 @@
+/* channels page extras: setup form, folder tab, on/off switch */
+[hidden] { display: none !important; }
+
+/* "channel x" always stays on one line */
+.ch h2 { white-space: nowrap; }
+
+/* long names stay on one line */
+.nm span {
+    display: inline-block;
+    max-width: 92%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: top;
+}
+
+.ic img {
+    display: block;
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+}
+
+/* on / off switch (the on/off text from the template, now clickable) */
+.st {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.st.on { color: #000; }
+.st.off { color: #ff4a1a; }
+.st:hover { text-decoration: underline; }
+.st:disabled { cursor: wait; opacity: .6; }
+
+/* folder tab, sticking out of the white sheet into the orange side strip */
+.tab {
+    position: absolute;
+    left: 96.46cqw;
+    top: 17cqw;
+    width: 3cqw;
+    height: 10.5cqw;
+    padding: 0;
+    border: 1px solid #000;
+    border-left: 0;
+    border-radius: 0 1.1cqw 1.1cqw 0;
+    background: #fff;
+    color: #000;
+    cursor: pointer;
+    writing-mode: vertical-rl;
+    font-family: chud, helvetica, arial, sans-serif;
+    font-size: 1.6cqw;
+    line-height: 1;
+}
+
+.tab:hover, .tab:focus-visible {
+    background: #000;
+    color: #fff;
+}
+
+.tab:focus-visible, .st:focus-visible {
+    outline: .2cqw solid #000;
+    outline-offset: .2cqw;
+}
+
+/* setup form */
+.setup { width: 88cqw; }
+
+.setup fieldset {
+    margin-bottom: 1cqw;
+    border: 0;
+}
+
+.setup legend {
+    margin-bottom: .6cqw;
+    font-size: 1.9cqw;
+    line-height: 1.2;
+}
+
+.nums { display: flex; gap: .6cqw; }
+
+.nums label {
+    position: relative;
+    display: block;
+    margin: 0;
+}
+
+.nums input {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.nums input:disabled { cursor: not-allowed; }
+
+.nums span {
+    display: grid;
+    place-items: center;
+    width: 4.2cqw;
+    height: 4.2cqw;
+    border: 1px solid #000;
+    background: #fff;
+    font-family: chud, helvetica, arial, sans-serif;
+    font-size: 2cqw;
+    line-height: 1;
+}
+
+.nums input:checked + span { background: var(--o); }
+.nums input:disabled + span { opacity: .3; }
+
+.nums input:focus-visible + span {
+    outline: .2cqw solid #000;
+    outline-offset: .2cqw;
+}
+
+.rowh, .row {
+    display: grid;
+    grid-template-columns: 8.5cqw 22cqw 17cqw 1fr;
+    gap: 1cqw;
+    align-items: center;
+}
+
+.rowh {
+    margin: .4cqw .87cqw;
+    font-size: 1.5cqw;
+    line-height: 1;
+}
+
+.rows {
+    height: 24cqw;
+    padding: .87cqw;
+    border: 1px solid #000;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: .8cqw;
+}
+
+.row {
+    flex: none;
+    font-size: 1.8cqw;
+}
+
+.rl { font-weight: 700; }
+
+.hint {
+    font-size: 1.7cqw;
+    line-height: 1.3;
+}
+
+.setup input[type="text"], .setup select {
+    width: 100%;
+    height: 3.2cqw;
+    padding: 0 .8cqw;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font: inherit;
+    font-size: 1.9cqw;
+}
+
+/* icon upload: choose button, preview, remove */
+.ics {
+    display: grid;
+    grid-template-columns: auto 3.2cqw auto;
+    justify-content: start;
+    gap: .8cqw;
+    align-items: center;
+}
+
+.up {
+    position: relative;
+    display: block;
+    margin: 0;
+}
+
+.up input {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.up span {
+    display: block;
+    padding: .7cqw 1.2cqw;
+    border: 1px solid #000;
+    background: #fff;
+    font-size: 1.6cqw;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.up:hover span { background: var(--o); }
+
+.up input:focus-visible + span {
+    outline: .2cqw solid #000;
+    outline-offset: .2cqw;
+}
+
+.pv {
+    display: grid;
+    place-items: center;
+    width: 3.2cqw;
+    height: 3.2cqw;
+    border: 1px solid #000;
+    background: #fff;
+}
+
+.pv img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+}
+
+.xi {
+    width: 2.2cqw;
+    height: 2.2cqw;
+    padding: 0;
+    border: 1px solid #000;
+    background: #fff;
+    color: #000;
+    cursor: pointer;
+    font-family: chud, helvetica, arial, sans-serif;
+    font-size: 1.2cqw;
+    line-height: 1;
+}
+
+.xi:hover { background: var(--o); }
+
+.setup .btn {
+    padding: .9cqw 1.8cqw;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: var(--o);
+    color: #000;
+    cursor: pointer;
+    font-family: chud, helvetica, arial, sans-serif;
+    font-size: 1.9cqw;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.setup .btn:focus-visible, .setup input:focus-visible, .setup select:focus-visible, .xi:focus-visible {
+    outline: .2cqw solid #000;
+    outline-offset: .2cqw;
+}
+
+.sacts {
+    display: flex;
+    align-items: center;
+    gap: 1.2cqw;
+    margin-top: 1cqw;
+}
+
+#smsg {
+    min-height: 0;
+    margin: 0;
+    font-size: 1.6cqw;
+    line-height: 1.3;
+}

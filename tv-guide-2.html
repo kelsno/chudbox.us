@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>chudbox - tv guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+
+<div class="screen">
+    <div class="sheet"></div>
+    <div class="stripes"></div>
+
+    <section>
+        <h1 class="pt d">tv guide</h1>
+        <form id="f" class="blk m f">
+            <h2 class="d">add a show</h2>
+            <label>channel <select name="ch"></select></label>
+            <label>show <input name="show" required maxlength="40" autocomplete="off"></label>
+            <label>date <input type="date" name="date" required></label>
+            <div class="two">
+                <label>starts <input type="time" name="start" required></label>
+                <label>ends <input type="time" name="end" required></label>
+            </div>
+            <button class="btn" type="submit">add to guide</button>
+            <p id="msg" role="status"><noscript>the tv guide needs javascript turned on.</noscript></p>
+        </form>
+
+        <div class="blk r">
+            <h2 class="d">your guide</h2>
+            <div id="ents" class="ents" role="list"></div>
+            <div class="acts">
+                <button id="pdf" class="btn" type="button" disabled>make pdf</button>
+                <button id="clear" class="btn" type="button" disabled>clear guide</button>
+            </div>
+        </div>
+        <a class="back d" href="index.html">back</a>
+    </section>
+
+    <a class="brand d" href="index.html">chudbox</a>
+</div>
+
+<div id="print"></div>
+
+<script src="log.js" defer></script>
+<script src="store.js" defer></script>
+<script src="guide.js" defer></script>
+</body>
+</html>

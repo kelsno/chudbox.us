@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>chudbox - sources</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sources.css">
+</head>
+<body>
+
+<div class="screen">
+    <div class="sheet"></div>
+    <div class="stripes"></div>
+
+    <section>
+        <h1 class="pt d">sources</h1>
+        <div class="blk m">
+            <h2 class="d">sources</h2>
+            <ul class="src" id="list"></ul>
+            <p class="hint" id="hint"></p>
+            <form id="add" class="addf" hidden>
+                <label class="grow">folder path <input id="path" required maxlength="200" placeholder="/home/user/videos" autocomplete="off"></label>
+                <label>holds
+                    <select id="kind">
+                        <option value="media">shows &amp; movies</option>
+                        <option value="ads">ads</option>
+                    </select>
+                </label>
+                <button type="submit">add</button>
+                <button type="button" id="acancel">cancel</button>
+            </form>
+            <p id="amsg" role="status"></p>
+        </div>
+        <noscript><p class="empty">sources need javascript turned on.</p></noscript>
+        <a class="back d" href="index.html">back</a>
+    </section>
+
+    <a class="brand d" href="index.html">chudbox</a>
+</div>
+
+<script src="log.js" defer></script>
+<script src="store.js" defer></script>
+<script src="sources.js" defer></script>
+</body>
+</html>
