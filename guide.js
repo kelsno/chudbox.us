@@ -1,4 +1,4 @@
-/* tv guide: add shows (channel 1-11, name, date, start, end), then export the guide as a pdf
+/* tv guide: add shows (channel, name, date, start, end), then export the guide as a pdf
    laid out like an old printed tv guide. shows are kept in this browser (localStorage).
    the pdf is made with the print dialog: choose "save as pdf" as the destination. */
 (function () {
@@ -24,37 +24,6 @@
         catch (e) { say("could not save. this browser is blocking storage."); }
     }
 
-    /* ---- populate channel dropdown from chud.channels ---- */
-    function populateChannels() {
-        var select = f.querySelector('select[name="ch"]') || f.querySelector('select');
-        if (!select) return;
-        select.textContent = "";
-
-        try {
-            var raw = localStorage.getItem("chud.channels");
-            var data = raw ? JSON.parse(raw) : null;
-            var channels = data && Array.isArray(data.channels) ? data.channels : [];
-
-            if (channels.length > 0) {
-                channels.sort(function (a, b) { return (+a.ch || 0) - (+b.ch || 0); }).forEach(function (c) {
-                    var opt = document.createElement("option");
-                    opt.value = c.ch;
-                    opt.textContent = "channel " + c.ch + (c.name ? " \u2013 " + c.name : "");
-                    select.appendChild(opt);
-                });
-                return;
-            }
-        } catch (e) {}
-
-        /* fallback if no channels are set up yet */
-        for (var i = 1; i <= 11; i++) {
-            var opt = document.createElement("option");
-            opt.value = i;
-            opt.textContent = "channel " + i;
-            select.appendChild(opt);
-        }
-    }
-
     function mins(v) { var p = v.split(":"); return +p[0] * 60 + +p[1]; }
     function fmt(m) {
         var h = Math.floor(m / 60), n = m % 60;
@@ -65,6 +34,27 @@
         return dateOf(s).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }).toLowerCase();
     }
     function order(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.s - b.s) || (a.ch - b.ch); }
+
+    /* ---- channel dropdown: the channels set up on the channels page, shown as "channel 3 \u00b7 name" ----
+       the guide and the pdf still use the plain channel number */
+    function fillChannels() {
+        var sel = f.elements["ch"], a = window.chudStore ? window.chudStore.channels() : [];
+        sel.textContent = "";
+        sel.disabled = !a.length;
+        if (!a.length) {
+            var none = document.createElement("option");
+            none.textContent = "no channels yet";
+            sel.appendChild(none);
+            say("set up your channels on the channels page first.");
+            return;
+        }
+        a.forEach(function (c) {
+            var o = document.createElement("option");
+            o.value = String(c.ch);
+            o.textContent = "channel " + c.ch + (c.name ? " \u00b7 " + c.name : "");
+            sel.appendChild(o);
+        });
+    }
 
     /* ---- the list on screen ---- */
     function render() {
@@ -95,6 +85,7 @@
         ev.preventDefault();
         var d = new FormData(f), show = String(d.get("show")).trim(), ch = +d.get("ch"),
             date = d.get("date"), s = mins(d.get("start")), e = mins(d.get("end"));
+        if (!ch) return say("set up your channels on the channels page first.");
         if (!show) return say("enter a show name.");
         if (e <= s) return say("the end time must be later than the start time.");
         var a = load(), clash = a.filter(function (x) { return x.ch === ch && x.date === date && s < x.e && e > x.s; })[0];
@@ -232,6 +223,6 @@
 
     var t = new Date();
     f.elements["date"].value = t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2);
-    populateChannels();
+    fillChannels();
     render();
 })();

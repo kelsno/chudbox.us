@@ -3,10 +3,11 @@
      (saved data is described in store.js)
    - the timetable repeats every day: each programme starts on a half hour and takes a whole number of
      half hours. the time the show does not use is filled with ad breaks, like on real tv.
-   - ad rule: standard broadcast slots (30-min blocks get ~22 min show + 8 min ads, 60-min blocks get ~48 min show + 12 min ads).
+   - ad rule: the slot is the show's runtime plus at least 4 minutes of ads, rounded up to the next half hour.
+     a 22 min episode gets a 30 min slot (8 min of ads), a 44 min one gets 60 (16), a 95 min movie gets 120 (25).
      ad breaks are spread through the show, one roughly every 11 min for shows and 15 min for movies. */
 (function () {
-    var S = window.chudStore, STEP = 30, DAY = 1440, GAP = { show: 11, movie: 15 };
+    var S = window.chudStore, STEP = 30, DAY = 1440, MIN_ADS = 4, GAP = { show: 11, movie: 15 };
 
     function $(id) { return document.getElementById(id); }
     function el(tag, cls, text) {
@@ -37,24 +38,8 @@
     function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
 
     function plan(m) {
-        var totalMins = m.mins;
-        var slot = Math.ceil(totalMins / 30) * 30;
-        if (slot < 30) slot = 30;
-
-        // 1990s broadcast TV standard ratios: 30-min block = ~22 min show + 8 min ads; 60-min block = ~48 min show + 12 min ads
-        var ads, run;
-        if (slot === 30) {
-            ads = 8;
-            run = 22;
-        } else if (slot === 60) {
-            ads = 12;
-            run = 48;
-        } else {
-            ads = Math.round(slot * 0.2);
-            run = slot - ads;
-        }
-
-        var n = Math.max(1, Math.round(run / GAP[m.kind === "movie" ? "movie" : "show"])),
+        var run = m.mins, slot = Math.ceil((run + MIN_ADS) / STEP) * STEP, ads = slot - run,
+            n = Math.max(1, Math.round(run / GAP[m.kind === "movie" ? "movie" : "show"])),
             each = Math.floor(ads * 60 / n), total = run * 60, segs = [], i;
         for (i = 1; i <= n; i++) {
             segs.push({ type: "show", part: i, sec: Math.round(total * i / n) - Math.round(total * (i - 1) / n) });
@@ -324,7 +309,7 @@
             var c = candidate(), st = +when.value;
             if (!c) { note.textContent = "pick media to see how long it runs and how much ad time it needs."; return; }
             var p = plan(c), bad = clash(st, p.slot, draft.edit);
-            note.textContent = clock(st) + " \u2013 " + clock(st + p.slot) + ": " + p.run + " min show + " + p.ads +
+            note.textContent = clock(st) + " \u2013 " + clock(st + p.slot) + ": " + c.mins + " min + " + p.ads +
                 " min of ads (" + plural(p.breaks, "break") + ")." + (bad ? " " + bad : "");
         }
         [when, pickm, kind, title, mins].forEach(function (c) {
@@ -343,7 +328,6 @@
                 if (kind.value === "show" && !e) { msg.textContent = "enter the episode name."; return; }
                 if (!(y >= 1900 && y <= 2100)) { msg.textContent = "enter a year between 1900 and 2100."; return; }
                 if (!(n >= 1 && n <= 600)) { msg.textContent = "enter the runtime in minutes (1 to 600)."; return; }
-                // Create media object with raw minutes; plan() will compute broadcast show/ad split
                 x = { id: S.uid(), kind: kind.value, title: t, episode: kind.value === "movie" ? "" : e, year: y, mins: n, source: src.value };
                 fresh = true;
             } else {
@@ -366,7 +350,7 @@
             times[cur] = list;
             if (!S.saveTimes(times)) { msg.textContent = "could not save. this browser is blocking storage."; return; }
             log("channel " + cur + ": " + (draft.edit ? "changed" : "scheduled") + " \u201c" + x.title + "\u201d at " +
-                clock(st) + " (" + p.run + " min show + " + p.ads + " min of ads)");
+                clock(st) + " (" + x.mins + " min + " + p.ads + " min of ads)");
             sel = id;
             draft = null;
             drawTable();

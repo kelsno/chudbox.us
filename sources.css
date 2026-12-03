@@ -1,31 +1,27 @@
-/* sources page extras: source tags, remove button, add form */
+/* sources page: the list from the template, now with real rows */
 [hidden] { display: none !important; }
+
+.src {
+    max-height: 29cqw;
+    overflow: auto;
+    align-content: start;
+}
 
 .srow {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 1cqw;
+    align-items: center;
+    gap: 1.2cqw;
     width: 100%;
-    padding: .6cqw .8cqw;
+    height: 2.76cqw;
+    padding: 0 .87cqw 0 1.18cqw;
     border: 1px solid #000;
     background: #fff;
-    font: inherit;
-    font-size: 1.8cqw;
     color: #000;
+    font: inherit;
+    font-size: 2.52cqw;
     text-align: left;
-}
-
-.srow.add {
-    justify-content: center;
-    background: var(--o);
-    cursor: pointer;
-    font-family: chud, helvetica, arial, sans-serif;
-}
-
-.srow.add:hover, .srow.add:focus-visible {
-    background: #000;
-    color: #fff;
+    white-space: nowrap;
 }
 
 .sp {
@@ -33,34 +29,44 @@
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 .tag {
     flex: none;
-    padding: .2cqw .6cqw;
-    border: 1px solid #000;
-    background: #ffe9cf;
-    font-size: 1.4cqw;
-    line-height: 1.2;
+    font-size: 1.6cqw;
 }
 
 .sq {
     flex: none;
-    width: 2.2cqw;
-    height: 2.2cqw;
+    width: 1.42cqw;
+    height: 1.42cqw;
     padding: 0;
-    border: 1px solid #000;
-    background: #fff;
-    color: #000;
+    border: 0;
+    background: var(--o);
     cursor: pointer;
-    font-family: chud, helvetica, arial, sans-serif;
-    font-size: 1.3cqw;
-    line-height: 1;
 }
 
-.sq::after { content: "x"; }
-.sq:hover { background: #ff4a1a; color: #fff; }
+.sq:hover, .sq:focus-visible { background: #000; }
+
+.add {
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.add::after {
+    content: "";
+    flex: none;
+    width: 1.42cqw;
+    height: 1.42cqw;
+    background: var(--o);
+}
+
+.add:hover { background: #fff3e2; }
+
+.srow:focus-visible, .sq:focus-visible, .addf :focus-visible {
+    outline: .2cqw solid #000;
+    outline-offset: .2cqw;
+}
 
 .hint {
     margin-top: 1cqw;
@@ -68,27 +74,24 @@
     line-height: 1.3;
 }
 
-.sform {
+.addf {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.2cqw;
     margin-top: 1cqw;
-    padding: 1cqw;
-    border: 1px solid #000;
-    background: #fff;
 }
 
-.sfields {
-    display: grid;
-    grid-template-columns: 1fr 20cqw;
-    gap: 1cqw;
-    margin-bottom: .8cqw;
-}
-
-.sfields label {
+.addf label {
     display: grid;
     gap: .3cqw;
+    margin: 0;
     font-size: 1.5cqw;
+    line-height: 1.2;
 }
 
-.sfields input, .sfields select {
+.addf .grow { flex: 1; }
+
+.addf input, .addf select {
     width: 100%;
     height: 3.2cqw;
     padding: 0 .8cqw;
@@ -97,28 +100,24 @@
     background: #fff;
     color: #000;
     font: inherit;
-    font-size: 1.8cqw;
+    font-size: 1.9cqw;
 }
 
-.sacts {
-    display: flex;
-    align-items: center;
-    gap: 1cqw;
-}
-
-.sacts .btn {
-    padding: .8cqw 1.6cqw;
+.addf button {
+    padding: .9cqw 1.8cqw;
     border: 1px solid #000;
     border-radius: 0;
     background: var(--o);
     color: #000;
     cursor: pointer;
     font-family: chud, helvetica, arial, sans-serif;
-    font-size: 1.8cqw;
+    font-size: 1.9cqw;
     line-height: 1;
 }
 
 #amsg {
-    margin: 0;
-    font-size: 1.5cqw;
+    min-height: 2cqw;
+    margin-top: .8cqw;
+    font-size: 1.6cqw;
+    line-height: 1.3;
 }
