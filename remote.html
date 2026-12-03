@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="C.H.U.D.">
+  <title>chudbox Remote — VHF Emulator</title>
+  <link rel="icon" href="chudbox.png" type="image/png">
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="chudbox.png">
+  <style>
+    :root {
+      --champagne-light: #d7d4cd;
+      --champagne-mid: #c5c1b8;
+      --champagne-dark: #a6a298;
+      --champagne-edge: #878379;
+      --bezel-surface: #dedcd6;
+      --bezel-border: #9f9b91;
+      --button-dark: #2f3134;
+      --button-top: #44474b;
+      --button-shadow: #18191b;
+      --power-red-top: #e83228;
+      --power-red-base: #b81911;
+      --gunmetal-light: #7c7e80;
+      --gunmetal-dark: #5b5d60;
+      --lcd-glass-top: #9ba387;
+      --lcd-glass-bot: #899176;
+      --lcd-ink: #1b2217;
+      --lcd-ink-soft: #36402e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      width: 100%;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+              calc(10px + env(safe-area-inset-top))
+              calc(10px + env(safe-area-inset-right))
+              calc(10px + env(safe-area-inset-bottom))
+              calc(10px + env(safe-area-inset-left));
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Main Remote Chassis */
+    .remote-chassis {
+      width: 100%;
+      max-width: 370px;
+      border-radius: 14px 14px 18px 18px;
+      background:
+              repeating-linear-gradient(
+                      90deg,
+                      rgba(255, 255, 255, 0.045) 0px,
+                      rgba(255, 255, 255, 0.045) 1px,
+                      rgba(0, 0, 0, 0.03) 1px,
+                      rgba(0, 0, 0, 0.03) 2px
+              ),
+              linear-gradient(
+                      135deg,
+                      #dfdcd5 0%,
+                      #cbc7be 28%,
+                      #bab5ab 68%,
+                      #aca79d 100%
+              );
+      box-shadow:
+              0 18px 36px rgba(0, 0, 0, 0.85),
+              inset 0 2px 2px rgba(255, 255, 255, 0.75),
+              inset 0 -3px 5px rgba(55, 52, 46, 0.65),
+              inset 2px 0 3px rgba(255, 255, 255, 0.45),
+              inset -2px 0 3px rgba(70, 67, 60, 0.55);
+      border: 1px solid #78746b;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .remote-chassis::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 10px 10px 14px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .panel-seam {
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(
+              180deg,
+              rgba(55, 52, 46, 0.75) 0%,
+              rgba(255, 255, 255, 0.55) 100%
+      );
+    }
+
+    /* =========================================================
+       SECTION 1: TOP HEADER CAP (IR Emitter + Monochrome LCD)
+       ========================================================= */
+    .top-cap {
+      padding: 14px 16px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background:
+              repeating-linear-gradient(
+                      90deg,
+                      rgba(255, 255, 255, 0.04) 0px,
+                      rgba(255, 255, 255, 0.04) 1px,
+                      rgba(0, 0, 0, 0.025) 1px,
+                      rgba(0, 0, 0, 0.025) 2px
+              ),
+              linear-gradient(180deg, #dad6cf 0%, #c6c2b9 100%);
+    }
+
+    .ir-emitter-well {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: radial-gradient(circle at 35% 35%, #8f8b81, #b9b5ac);
+      box-shadow:
+              inset 0 2px 3px rgba(0, 0, 0, 0.55),
+              0 1px 1px rgba(255, 255, 255, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ir-lens {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #4e494b 0%, #1d1a1c 65%, #0d0b0c 100%);
+      box-shadow:
+              inset 0 1px 2px rgba(255, 255, 255, 0.25),
+              0 0 0 1px #423f3b;
+      transition: box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    .ir-lens.tx-flash {
+      background: radial-gradient(circle at 40% 40%, #ff6b6b 0%, #c91414 60%, #4a0505 100%);
+      box-shadow:
+              0 0 6px rgba(201, 20, 20, 0.75),
+              inset 0 1px 2px rgba(255, 255, 255, 0.7);
+    }
+
+    /* Recessed dark frame holding reflective monochrome LCD glass */
+    .lcd-bezel {
+      flex: 1;
+      background: #383936;
+      padding: 2.5px;
+      border-radius: 4px;
+      box-shadow:
+              inset 0 2px 3px rgba(0, 0, 0, 0.75),
+              0 1px 1px rgba(255, 255, 255, 0.65);
+      border: 1px solid #8a867c;
+    }
+
+    .lcd-screen {
+      background: linear-gradient(
+              180deg,
+              var(--lcd-glass-top) 0%,
+              var(--lcd-glass-bot) 100%
+      );
+      border-radius: 2px;
+      padding: 5px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-family: "Courier New", Courier, monospace;
+      color: var(--lcd-ink);
+      box-shadow: inset 0 1px 2px rgba(27, 34, 23, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lcd-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .lcd-ch {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--lcd-ink);
+    }
+
+    .lcd-ch.pending {
+      text-decoration: underline;
+    }
+
+    .lcd-freq {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--lcd-ink);
+      letter-spacing: 0.02em;
+    }
+
+    .lcd-row-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(27, 34, 23, 0.24);
+      padding-top: 2px;
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .lcd-status {
+      color: var(--lcd-ink);
+      font-weight: 700;
+    }
+
+    .lcd-status.preview {
+      color: var(--lcd-ink-soft);
+    }
+
+    .lcd-source {
+      color: var(--lcd-ink-soft);
+      font-weight: 700;
+      max-width: 125px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================================
+       SECTION 2: UPPER-MIDDLE KEYPAD ZONE
+       ========================================================= */
+    .keypad-zone {
+      padding: 13px 15px 11px;
+    }
+
+    .keypad-well {
+      background: linear-gradient(180deg, #e2e0da 0%, #d4d1c9 100%);
+      border-radius: 8px;
+      padding: 12px 13px 15px;
+      border: 1px solid #9b978d;
+      box-shadow:
+              inset 0 2px 4px rgba(60, 58, 52, 0.28),
+              inset 0 -1px 1px rgba(255, 255, 255, 0.65),
+              0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 12px;
+      row-gap: 11px;
+      align-items: end;
+    }
+
+    .key-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .key-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d1e20;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .key-label.power-lbl {
+      font-size: 9.5px;
+      letter-spacing: 0.03em;
+      font-weight: 800;
+    }
+
+    .nec-btn {
+      width: 100%;
+      height: 25px;
+      border: none;
+      border-radius: 3.5px;
+      cursor: pointer;
+      position: relative;
+      background: linear-gradient(
+              180deg,
+              #4a4d52 0%,
+              #34363a 22%,
+              #27292c 85%,
+              #1f2023 100%
+      );
+      box-shadow:
+              0 3px 0 #151618,
+              0 4px 5px rgba(0, 0, 0, 0.45),
+              inset 0 1px 1px rgba(255, 255, 255, 0.28),
+              inset 0 -1px 1px rgba(0, 0, 0, 0.65);
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+      outline: none;
+    }
+
+    .nec-btn::after {
+      content: "";
+      position: absolute;
+      inset: 2px 3px 3px 3px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(0, 0, 0, 0.12) 100%);
+      pointer-events: none;
+    }
+
+    .nec-btn:active,
+    .nec-btn.is-pressed {
+      transform: translateY(2.5px);
+      box-shadow:
+              0 0.5px 0 #151618,
+              0 1px 2px rgba(0, 0, 0, 0.45),
+              inset 0 1px 2px rgba(0, 0, 0, 0.55);
+    }
+
+    .nec-btn.btn-power {
+      background: linear-gradient(
+              180deg,
+              #ff5a50 0%,
+              #e2271d 22%,
+              #be1910 85%,
+              #961009 100%
+      );
+      box-shadow:
+              0 3px 0 #660904,
+              0 4px 6px rgba(0, 0, 0, 0.48),
+              inset 0 1.5px 1.5px rgba(255, 215, 210, 0.65),
+              inset 0 -1px 1px rgba(90, 5, 0, 0.7);
+    }
+
+    .nec-btn.btn-power::after {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 55%);
+    }
+
+    .nec-btn.btn-power:active,
+    .nec-btn.btn-power.is-pressed {
+      transform: translateY(2.5px);
+      box-shadow:
+              0 0.5px 0 #660904,
+              0 1px 2px rgba(0, 0, 0, 0.5),
+              inset 0 1px 2px rgba(80, 0, 0, 0.6);
+    }
+
+    /* =========================================================
+       SECTION 3: LOWER-MIDDLE ROCKER ZONE (VOL/MUTE & CH ▲/▼)
+       ========================================================= */
+    .rocker-zone {
+      padding: 11px 15px 13px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 12px;
+    }
+
+    .rocker-well {
+      background: linear-gradient(180deg, #e2e0da 0%, #d3d0c8 100%);
+      border-radius: 8px;
+      padding: 12px 13px;
+      border: 1px solid #9b978d;
+      box-shadow:
+              inset 0 2px 4px rgba(60, 58, 52, 0.28),
+              inset 0 -1px 1px rgba(255, 255, 255, 0.65),
+              0 1px 0 rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rocker-well.ch-well {
+      justify-content: center;
+    }
+
+    .rocker-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 62px;
+    }
+
+    .rocker-mid-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #1f2022;
+      letter-spacing: 0.05em;
+      margin: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tri-icon {
+      font-size: 8px;
+      color: #1f2022;
+      line-height: 1;
+    }
+
+    .mute-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 62px;
+      margin-top: -12px;
+    }
+
+    /* =========================================================
+       SECTION 4: BRANDING NAMEPLATE (chudbox.png) & BATTERY DOOR
+       ========================================================= */
+    .brand-plate {
+      padding: 13px 18px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+    }
+
+    .chudbox-logo-img {
+      max-height: 90px;
+      max-width: 175px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: contrast(1.05);
+    }
+
+    .chudbox-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      line-height: 1;
+    }
+
+    .chudbox-fallback-text {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #111214;
+    }
+
+    .chudbox-fallback-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+      margin-top: 2px;
+    }
+
+    .chudbox-fallback-bars span {
+      height: 2px;
+      display: block;
+    }
+
+    .chudbox-fallback-bars .r { background: #dc1e0a; }
+    .chudbox-fallback-bars .g { background: #47f756; }
+    .chudbox-fallback-bars .b { background: #091378; }
+
+    .remote-submark {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: #1d1e20;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .battery-door {
+      height: 112px;
+      margin: 0 3px 3px;
+      border-radius: 2px 2px 15px 15px;
+      background:
+              radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 0),
+              radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0),
+              linear-gradient(
+                      135deg,
+                      #8c8e91 0%,
+                      #737578 40%,
+                      #5e6063 85%,
+                      #515356 100%
+              );
+      background-size: 4px 4px, 4px 4px, 100% 100%;
+      background-position: 0 0, 2px 2px, 0 0;
+      border-top: 1px solid #484a4d;
+      box-shadow:
+              inset 0 2px 3px rgba(255, 255, 255, 0.25),
+              inset 0 -3px 6px rgba(0, 0, 0, 0.45),
+              0 -1px 0 rgba(35, 36, 38, 0.65);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 12px;
+    }
+
+    .battery-grip {
+      width: 54px;
+      height: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0.45;
+    }
+
+    .battery-grip span {
+      display: block;
+      height: 2px;
+      border-radius: 1px;
+      background: linear-gradient(180deg, #2d2e30 0%, #a5a7aa 100%);
+    }
+
+    @media (max-width: 430px) {
+      html, body {
+        padding: 0;
+        align-items: stretch;
+      }
+
+      .remote-chassis {
+        max-width: 100%;
+        min-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        box-shadow: none;
+      }
+
+      .remote-chassis::before {
+        display: none;
+      }
+
+      .nec-btn {
+        height: 30px;
+        border-radius: 4px;
+      }
+
+      .rocker-stack,
+      .mute-col {
+        width: 72px;
+      }
+
+      .battery-door {
+        flex: 1;
+        min-height: 76px;
+        margin: 0;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<main class="remote-chassis" role="application" aria-label="chudbox Project C.H.U.D. VHF Television Remote Control">
+
+  <!-- 1. TOP HEADER CAP: IR Emitter + Monochrome LCD Strip -->
+  <header class="top-cap">
+    <div class="ir-emitter-well" title="IR / RF Telemetry Emitter">
+      <div class="ir-lens" id="irLens"></div>
+    </div>
+
+    <div class="lcd-bezel">
+      <div class="lcd-screen" aria-live="polite">
+        <div class="lcd-row-top">
+          <span class="lcd-ch" id="lcdChannel">CH 03</span>
+          <span class="lcd-freq" id="lcdFreq">61.25 MHz</span>
+        </div>
+        <div class="lcd-row-bottom">
+          <span class="lcd-status" id="lcdStatus">SYNCING...</span>
+          <span class="lcd-source" id="lcdSource">SMPTE BARS</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="panel-seam"></div>
+
+  <!-- 2. UPPER-MIDDLE KEYPAD ZONE -->
+  <section class="keypad-zone" aria-label="Power and Numeric Channel Keypad">
+    <div class="keypad-well">
+      <div class="keypad-grid">
+
+        <!-- Row 1: POWER, 1, 2, 3 -->
+        <div class="key-cell">
+          <span class="key-label power-lbl">POWER</span>
+          <button type="button" class="nec-btn btn-power" data-action="power" aria-label="Power Toggle SMPTE Bars or Blank"></button>
+        </div>
+        <div class="key-cell">
+          <span class="key-label">1</span>
+          <button type="button" class="nec-btn" data-digit="1" aria-label="Digit 1"></button>
+        </div>
+        <div class="key-cell">
+          <span class="key-label">2</span>
+          <button type="button" class="nec-btn" data-digit="2" aria-label="Channel 2"></button>
+        </div>
+        <div class="key-cell">
+          <span class="key-label">3</span>
+          <button type="button" class="nec-btn" data-digit="3" aria-label="Channel 3"></button>
+        </div>
+
+        <!-- Row 2: [Empty], 4, 5, 6 -->
+        <div class="key-cell" aria-hidden="true"></div>
+        <div class="key-cell">
+          <span class="key-label">4</span>
+          <button type="button" class="nec-btn" data-digit="4" aria-label="Channel 4"></button>
+        </div>
+        <div class="key-cell">
+          <span class="key-label">5</span>
+          <button type="button" class="nec-btn" data-digit="5" aria-label="Channel 5"></button>
+        </div>
+        <div class="key-cell">
+          <span class="key-label">6</span>
+          <button type="button" class="nec-btn" data-digit="6" aria-label="Channel 6"></button>
+        </div>
+
+        <!-- Row 3: [Empty], 7, 8, 9 -->
+        <div class="key-cell" aria-hidden="true"></div>
+        <div class="key-cell">
+          <span class="key-label">7</span>
+          <button type="button" class="nec-btn" data-digit="7" aria-label="Channel 7"></button>
+        </div>
+        <div class="key-cell">
+          <span class="key-label">8</span>
+          <button type="button" class="nec-btn" data-digit="8" aria-label="Channel 8"></button>
+        </div>
+        <div class="key-cell">
+          <span class="key-label">9</span>
+          <button type="button" class="nec-btn" data-digit="9" aria-label="Channel 9"></button>
+        </div>
+
+        <!-- Row 4: [Empty], [Empty], 0 centered under 8, [Empty] -->
+        <div class="key-cell" aria-hidden="true"></div>
+        <div class="key-cell" aria-hidden="true"></div>
+        <div class="key-cell">
+          <span class="key-label">0</span>
+          <button type="button" class="nec-btn" data-digit="0" aria-label="Digit 0"></button>
+        </div>
+        <div class="key-cell" aria-hidden="true"></div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="panel-seam"></div>
+
+  <!-- 3. LOWER-MIDDLE ROCKER ZONE -->
+  <section class="rocker-zone" aria-label="Volume, Video Playback, and Channel Step Controls">
+
+    <!-- Left Well: VOL ▲/▼ & MUTE -->
+    <div class="rocker-well">
+      <div class="rocker-stack">
+        <button type="button" class="nec-btn" data-action="vol-up" aria-label="Volume Up / Next Video"></button>
+        <div class="rocker-mid-label">
+          <span class="tri-icon">▲</span>
+          <span>VOL</span>
+          <span class="tri-icon">▼</span>
+        </div>
+        <button type="button" class="nec-btn" data-action="vol-down" aria-label="Volume Down / Previous Video"></button>
+      </div>
+
+      <div class="mute-col">
+        <span class="key-label">MUTE</span>
+        <button type="button" class="nec-btn" data-action="mute-play" aria-label="Mute / Toggle Local Video Playback"></button>
+      </div>
+    </div>
+
+    <!-- Right Well: CH ▲/▼ -->
+    <div class="rocker-well ch-well">
+      <div class="rocker-stack">
+        <button type="button" class="nec-btn" data-action="ch-up" aria-label="Channel Up"></button>
+        <div class="rocker-mid-label">
+          <span class="tri-icon">▲</span>
+          <span>CH</span>
+          <span class="tri-icon">▼</span>
+        </div>
+        <button type="button" class="nec-btn" data-action="ch-down" aria-label="Channel Down"></button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 4. LOWER BRANDING (chudbox.png) & BATTERY COVER ZONE -->
+  <footer class="brand-plate">
+    <img
+            src="chudbox.png"
+            alt="chudbox"
+            class="chudbox-logo-img"
+            id="chudboxLogo"
+            onerror="this.style.display='none'; document.getElementById('chudboxFallback').style.display='flex';"
+    >
+    <div class="chudbox-fallback" id="chudboxFallback">
+      <span class="chudbox-fallback-text">chudbox</span>
+      <div class="chudbox-fallback-bars">
+        <span class="r"></span>
+        <span class="g"></span>
+        <span class="b"></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="panel-seam"></div>
+
+  <div class="battery-door" aria-hidden="true">
+    <div class="battery-grip">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  (() => {
+    // Generate a square dark home-screen icon from chudbox.png if available
+    const logoImg = document.getElementById("chudboxLogo");
+    const appleIcon = document.getElementById("appleTouchIcon");
+    if (logoImg && appleIcon) {
+      logoImg.addEventListener("load", () => {
+        try {
+          const c = document.createElement("canvas");
+          c.width = 180;
+          c.height = 180;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#18191b";
+          ctx.fillRect(0, 0, 180, 180);
+          const pad = 16;
+          const maxW = 180 - pad * 2;
+          const ratio = Math.min(maxW / logoImg.naturalWidth, 90 / logoImg.naturalHeight);
+          const w = logoImg.naturalWidth * ratio;
+          const h = logoImg.naturalHeight * ratio;
+          ctx.drawImage(logoImg, (180 - w) / 2, (180 - h) / 2, w, h);
+          appleIcon.href = c.toDataURL("image/png");
+        } catch (_) {}
+      });
+    }
+
+    // Standard North American NTSC VHF Video Carrier Frequencies (MHz)
+    const VHF_CARRIERS = {
+      2:  55.25,
+      3:  61.25,
+      4:  67.25,
+      5:  77.25,
+      6:  83.25,
+      7:  175.25,
+      8:  181.25,
+      9:  187.25,
+      10: 193.25,
+      11: 199.25,
+      12: 205.25,
+      13: 211.25
+    };
+
+    const state = {
+      channel: 3,
+      freq: 61.25,
+      connected: false,
+      previewMode: false,
+      powerOn: true,
+      playingVideo: false,
+      videos: ["demo.mp4"],
+      videoIndex: 0,
+      digitBuffer: "",
+      digitTimer: null
+    };
+
+    const lcdChannel = document.getElementById("lcdChannel");
+    const lcdFreq    = document.getElementById("lcdFreq");
+    const lcdStatus  = document.getElementById("lcdStatus");
+    const lcdSource  = document.getElementById("lcdSource");
+    const irLens     = document.getElementById("irLens");
+
+    function triggerFeedback(btnEl) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(25); } catch (_) {}
+      }
+      irLens.classList.add("tx-flash");
+      clearTimeout(irLens._flashTimer);
+      irLens._flashTimer = setTimeout(() => irLens.classList.remove("tx-flash"), 140);
+
+      if (btnEl) {
+        btnEl.classList.add("is-pressed");
+        setTimeout(() => btnEl.classList.remove("is-pressed"), 110);
+      }
+    }
+
+    function formatChannel(ch) {
+      return "CH " + String(ch).padStart(2, "0");
+    }
+
+    function renderLCD() {
+      if (state.digitBuffer !== "") {
+        lcdChannel.textContent = "CH " + state.digitBuffer + "_";
+        lcdChannel.classList.add("pending");
+      } else {
+        lcdChannel.textContent = formatChannel(state.channel);
+        lcdChannel.classList.remove("pending");
+      }
+
+      lcdFreq.textContent = Number(state.freq).toFixed(2) + " MHz";
+
+      if (state.previewMode) {
+        lcdStatus.textContent = "PREVIEW MODE";
+        lcdStatus.classList.add("preview");
+      } else if (state.connected) {
+        lcdStatus.textContent = "I2C OK";
+        lcdStatus.classList.remove("preview");
+      } else {
+        lcdStatus.textContent = "OFFLINE";
+        lcdStatus.classList.add("preview");
+      }
+
+      if (!state.powerOn) {
+        lcdSource.textContent = "OFF";
+      } else if (state.playingVideo && state.videos.length > 0) {
+        lcdSource.textContent = state.videos[state.videoIndex];
+      } else {
+        lcdSource.textContent = "ON";
+      }
+    }
+
+    async function fetchStatus() {
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 1800);
+        const res = await fetch("/api/status", { signal: controller.signal });
+        clearTimeout(timeout);
+
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+
+        if (typeof data.channel === "number" && VHF_CARRIERS[data.channel]) {
+          state.channel = data.channel;
+        }
+        state.freq = typeof data.freq === "number" ? data.freq : VHF_CARRIERS[state.channel];
+        state.connected = Boolean(data.connected);
+        state.previewMode = false;
+        if (Array.isArray(data.videos) && data.videos.length > 0) {
+          state.videos = data.videos;
+        }
+      } catch (_) {
+        state.connected = false;
+        state.previewMode = true;
+        state.freq = VHF_CARRIERS[state.channel];
+      }
+      renderLCD();
+    }
+
+    async function tuneChannel(targetCh) {
+      const ch = Number(targetCh);
+      if (!VHF_CARRIERS[ch]) return;
+
+      state.channel = ch;
+      state.freq = VHF_CARRIERS[ch];
+      renderLCD();
+
+      try {
+        const res = await fetch(`/api/channel/${ch}`, { method: "POST" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+
+        if (typeof data.channel === "number") state.channel = data.channel;
+        if (typeof data.freq === "number") state.freq = data.freq;
+        state.connected = data.reply ? data.reply.includes("I2C=OK") : true;
+        state.previewMode = false;
+      } catch (_) {
+        state.previewMode = true;
+        state.connected = false;
+      }
+      renderLCD();
+    }
+
+    async function triggerPlayback(target) {
+      try {
+        const res = await fetch(`/api/play/${encodeURIComponent(target)}`, { method: "POST" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        state.previewMode = false;
+        state.connected = true;
+      } catch (_) {
+        state.previewMode = true;
+        state.connected = false;
+      }
+      renderLCD();
+    }
+
+    function handleDigitPress(digit) {
+      clearTimeout(state.digitTimer);
+
+      if (state.digitBuffer === "1") {
+        const combined = Number("1" + digit);
+        state.digitBuffer = "";
+        if (combined >= 10 && combined <= 13) {
+          tuneChannel(combined);
+        } else {
+          const fallback = Number(digit);
+          if (fallback >= 2 && fallback <= 9) {
+            tuneChannel(fallback);
+          } else {
+            renderLCD();
+          }
+        }
+        return;
+      }
+
+      if (digit === "1") {
+        state.digitBuffer = "1";
+        renderLCD();
+        state.digitTimer = setTimeout(() => {
+          state.digitBuffer = "";
+          renderLCD();
+        }, 1200);
+        return;
+      }
+
+      const single = Number(digit);
+      if (single >= 2 && single <= 9) {
+        state.digitBuffer = "";
+        tuneChannel(single);
+      } else {
+        state.digitBuffer = "";
+        renderLCD();
+      }
+    }
+
+    function stepChannel(delta) {
+      clearTimeout(state.digitTimer);
+      state.digitBuffer = "";
+      let next = state.channel + delta;
+      if (next > 13) next = 2;
+      if (next < 2) next = 13;
+      tuneChannel(next);
+    }
+
+    function handleAction(action) {
+      switch (action) {
+        case "power":
+          state.powerOn = !state.powerOn;
+          if (state.powerOn) {
+            state.playingVideo = false;
+            triggerPlayback("bars");
+          } else {
+            state.playingVideo = false;
+            triggerPlayback("blank");
+          }
+          break;
+
+        case "mute-play":
+          state.powerOn = true;
+          state.playingVideo = !state.playingVideo;
+          if (state.playingVideo && state.videos.length > 0) {
+            triggerPlayback(state.videos[state.videoIndex]);
+          } else {
+            state.playingVideo = false;
+            triggerPlayback("bars");
+          }
+          break;
+
+        case "vol-up":
+          if (state.videos.length > 0) {
+            state.powerOn = true;
+            state.playingVideo = true;
+            state.videoIndex = (state.videoIndex + 1) % state.videos.length;
+            triggerPlayback(state.videos[state.videoIndex]);
+          }
+          break;
+
+        case "vol-down":
+          if (state.videos.length > 0) {
+            state.powerOn = true;
+            state.playingVideo = true;
+            state.videoIndex = (state.videoIndex - 1 + state.videos.length) % state.videos.length;
+            triggerPlayback(state.videos[state.videoIndex]);
+          }
+          break;
+
+        case "ch-up":
+          stepChannel(1);
+          break;
+
+        case "ch-down":
+          stepChannel(-1);
+          break;
+      }
+    }
+
+    document.querySelectorAll(".nec-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        triggerFeedback(btn);
+
+        if (btn.dataset.digit !== undefined) {
+          handleDigitPress(btn.dataset.digit);
+        } else if (btn.dataset.action) {
+          handleAction(btn.dataset.action);
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key >= "0" && e.key <= "9") {
+        const btn = document.querySelector(`.nec-btn[data-digit="${e.key}"]`);
+        triggerFeedback(btn);
+        handleDigitPress(e.key);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        const btn = document.querySelector('.nec-btn[data-action="ch-up"]');
+        triggerFeedback(btn);
+        handleAction("ch-up");
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        const btn = document.querySelector('.nec-btn[data-action="ch-down"]');
+        triggerFeedback(btn);
+        handleAction("ch-down");
+      } else if (e.key.toLowerCase() === "p") {
+        const btn = document.querySelector('.nec-btn[data-action="power"]');
+        triggerFeedback(btn);
+        handleAction("power");
+      } else if (e.key.toLowerCase() === "m") {
+        const btn = document.querySelector('.nec-btn[data-action="mute-play"]');
+        triggerFeedback(btn);
+        handleAction("mute-play");
+      }
+    });
+
+    renderLCD();
+    fetchStatus();
+  })();
+</script>
+</body>
+</html>
